@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On your side</title>
+<meta name="claude:search" content="A small comfort page for a long-distance partner. Tap how you are feeling to open a warm or funny note, with a lamp that lights up. Calm dusk-blue and amber design.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8dc;--card:#fffdf2;--ink:#4b2e1e;--soft:#7a5640;--line:#d2b48c;--lamp:#dca56a;--on:#3b2114;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.spark::after{content:"🤎";position:absolute;left:-5px;top:-8px;font-size:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:32rem;margin:0 auto;padding:40px 22px 56px}
+h1,h2{font-family:Caveat,cursive;font-weight:700;line-height:1.15}
+h1{font-size:3rem;margin:12px 0}
+h2{font-size:2rem;margin:40px 0 12px}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+svg{display:block;width:110px;height:120px;overflow:visible}
+.glow{fill:var(--lamp);opacity:.18;transition:opacity .5s,r .5s}
+.lit .glow{opacity:.38;r:66px}
+.moods{display:flex;flex-wrap:wrap;gap:10px}
+button{font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer}
+button[aria-pressed="true"],.main{background:var(--lamp);border-color:var(--lamp);color:var(--on)}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+#note{margin-top:18px;background:var(--card);border-radius:6px 22px 22px 22px;padding:22px;min-height:150px}
+#note p{font-size:1.1rem}
+#warm{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 60%,#ffb347,#e8743b);opacity:0;transition:opacity .4s}
+#hug{width:150px;height:150px;border-radius:50%;display:block;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:radial-gradient(circle,var(--lamp) calc(var(--p,0)*1%),transparent 0)}
+#hug.beat{animation:beat .9s infinite}
+@keyframes beat{15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;background:var(--lamp);box-shadow:0 0 12px 4px var(--lamp);pointer-events:none;animation:rise 1.4s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--x),-140px) scale(.2);opacity:0}}
+#text,#jartext,#lettertext{animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#stage{width:100%;height:auto;max-width:320px;margin:0 auto 10px}
+#a,#b{transition:transform .7s}
+#a,#b{transform-box:fill-box;transform-origin:50% 100%}
+.hug #a{transform:translateX(31px)}
+.hug #b{transform:translateX(-31px)}
+.hug #a,.hug #b{animation:squeeze .8s .7s 3}
+@keyframes squeeze{50%{scale:1.07 .95}}
+.cuddle #a{transform:translateX(8px) rotate(13deg)}
+.cuddle #b{transform:translateX(-8px) rotate(-13deg)}
+.cuddle #a,.cuddle #b{animation:sway 1.6s .7s 2}
+@keyframes sway{50%{translate:4px 0}}
+.fly{position:fixed;font-style:normal;font-size:28px;pointer-events:none}
+#breath{width:90px;height:90px;border-radius:50%;background:var(--lamp);margin:30px auto;transition:transform 4s ease-in-out}
+.center{text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark{display:none}}
+</style>
+</head>
+<body>
+<main>
+<svg id="lamp" viewBox="0 0 110 120" aria-hidden="true">
+<circle class="glow" cx="55" cy="45" r="52"/>
+<path d="M36 22h38l14 38H22z" fill="var(--lamp)"/>
+<path d="M55 60v46M34 108h42" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>
+<h1>Hi, bacha 💗</h1>
+<p class="soft">I made you a tiny corner full of me. No explaining needed, just come get some love.</p>
+
+<h2>How’s my baby gurl doing?</h2>
+<div class="moods" id="moods"></div>
+<div id="note" aria-live="polite">
+<p id="text">Pick whichever is closest. There’s no wrong answer, and nothing gets reported back to me.</p>
+<button id="more" class="main" hidden>Tell me another</button>
+</div>
+
+<h2>Psst, a little secret</h2>
+<p>I’m ridiculously soft for you. Happy you, sleepy you, grumpy you, all of them.</p>
+<p>The distance is real, and I wish it were smaller. But it only changes where I’m standing, not whose side I’m on.</p>
+<p>Yours, hopelessly. Always on your team. 💕</p>
+
+<h2>Cuddle corner 🧸</h2>
+<svg id="stage" viewBox="0 0 240 140" role="img" aria-label="Two little bears cuddling">
+<g id="a"><g fill="#c98b62"><circle cx="50" cy="45" r="13"/><circle cx="94" cy="45" r="13"/><ellipse cx="72" cy="108" rx="30" ry="28"/><circle cx="72" cy="68" r="32"/></g><path d="M57 64q5-6 10 0M78 64q5-6 10 0M66 79q6 6 12 0" fill="none" stroke="#3b2118" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="76" r="5" fill="#ff8fa3"/></g>
+<g id="b"><g fill="#f0c7a0"><circle cx="146" cy="45" r="13"/><circle cx="190" cy="45" r="13"/><ellipse cx="168" cy="108" rx="30" ry="28"/><circle cx="168" cy="68" r="32"/></g><path d="M152 64q5-6 10 0M173 64q5-6 10 0M162 79q6 6 12 0" fill="none" stroke="#3b2118" stroke-width="3" stroke-linecap="round"/><circle cx="188" cy="76" r="5" fill="#ff8fa3"/></g>
+</svg>
+<div class="moods" style="justify-content:center"><button id="do-hug">Big hug 🫂</button><button id="do-kiss">Forehead kiss 😘</button><button id="do-cuddle">Cuddles 🥰</button></div>
+<h2>Hold me for a hug 🤗</h2>
+<div class="center"><button id="hug">Press and hold</button>
+<p id="hugtext" class="soft" aria-live="polite" style="margin-top:14px">Don’t let go too soon.</p></div>
+<h2>Open when you need it</h2>
+<div class="moods" id="letters"></div>
+<p id="lettertext" aria-live="polite" style="margin-top:14px"></p>
+<h2>My jar of mushy things</h2>
+<button id="jar">Take one out</button>
+<p id="jartext" aria-live="polite" style="margin-top:14px"></p>
+<h2>Breathe with me</h2>
+<div class="center"><div id="breath"></div><button id="go">Start</button></div>
+<div id="warm"></div>
+</main>
+<script>
+const notes={
+"A bit low":["You don’t have to fix it or name it tonight. Some days are just heavy. I’m here, even in the quiet.","If I were there, I’d sit next to you and not ask a single thing. Imagine that, with snacks.","You’re not a burden on a low day. You’re just you, and I’m fond of you."],
+"Stressed":["One thing at a time. Not the whole syllabus, just the next page.","Drink some water and unclench your jaw. Yes, I saw that.","You’re more than any mark or any one bad class. I mean it."],
+"Missing you":["Same. Annoyingly much.","Save me one small story from today. The more pointless, the better.","Every day that goes by is one fewer until we’re in the same place."],
+"Bored":["Challenge: send me the worst photo of yourself you can manage. For science.","Name your top three snacks. Defend them. I will be judging.","Think of a song for me. No explanation allowed."],
+"Actually good":["Excellent. Tell me everything, I want the full director’s cut.","Look at you, having a nice day. Very attractive behaviour.","Keep some of this feeling. And share a bit with me."]};
+const extra=["Bacha, come here. Head on my shoulder, right now. 🫂","Baby gurl, have you eaten? Go get something yummy. 🍜","One forehead kiss, delivered to my bacha. 😘","You’re my favourite notification, baby gurl. 📱💕","Bacha, you’re cute even when you’re being difficult. 🙄💗","I’m holding your hand in my head. No, you can’t have it back. 🤝","Baby gurl, I’m your biggest fan. Loudest one too. 📣","Tucking you into an imaginary blanket, bacha. Stay cosy. 🧸","Someday I’ll say all this while playing with your hair. ✨","Reminder: my baby gurl is very, very loved. 💌"];
+Object.values(notes).forEach(a=>a.push(...extra));
+const $=id=>document.getElementById(id);
+let at,ft=[];
+function fly(c,x,y,dx,dy,wait){ft.push(setTimeout(()=>{const e=document.createElement("i");e.className="fly";e.textContent=c;e.style.left=x+"px";e.style.top=y+"px";document.body.appendChild(e);e.animate([{transform:"scale(.3)",opacity:0},{opacity:1,offset:.2},{transform:`translate(${dx}px,${dy}px) scale(1.3)`,opacity:0}],{duration:1400,easing:"ease-out",fill:"both"}).onfinish=()=>e.remove()},wait))}
+function act(k){const s=$("stage");clearTimeout(at);ft.forEach(clearTimeout);ft=[];s.setAttribute("class","");s.getBoundingClientRect();s.setAttribute("class",k);const r=s.getBoundingClientRect(),w=r.width,x=r.left,y=r.top,h=r.height;
+for(let n=0;n<12;n++){if(k=="kiss")fly("😘💋".match(/./gu)[n%2],x+w*.32,y+h*.4,w*.34,-h*.2+Math.random()*30,n*220);else fly(["❤️","🤎","💕","🥰"][n%4],x+w*.46,y+h*.3,Math.random()*200-100,-60-Math.random()*90,700+n*(k=="hug"?90:190))}
+at=setTimeout(()=>s.setAttribute("class",""),3600)}
+["hug","kiss","cuddle"].forEach(k=>$("do-"+k).onclick=()=>act(k));
+let mood,i=0;
+function show(){$("text").textContent=notes[mood][i%notes[mood].length];$("more").hidden=false;$("lamp").classList.add("lit")}
+Object.keys(notes).forEach(m=>{const b=document.createElement("button");b.textContent=m;b.setAttribute("aria-pressed","false");b.onclick=()=>{document.querySelectorAll("#moods button").forEach(x=>x.setAttribute("aria-pressed",x===b));mood=m;i=0;show()};$("moods").appendChild(b)});
+$("more").onclick=()=>{i++;show()};
+function sparks(x,y,n){for(let k=0;k<n;k++){const s=document.createElement("i");s.className="spark";s.style.left=x+(Math.random()*60-30)+"px";s.style.top=y+"px";s.style.setProperty("--x",(Math.random()*120-60)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+addEventListener("pointerdown",e=>sparks(e.clientX,e.clientY,4));
+const hug=$("hug");let p=0,t;
+function paint(){hug.style.setProperty("--p",p*.7);$("warm").style.opacity=p/300}
+function start(){if(t)return;p=0;hug.classList.add("beat");$("hugtext").textContent="Come here. Stay a second.";t=setInterval(()=>{p+=2;paint();if(p%30==0&&navigator.vibrate)navigator.vibrate(60);if(p>=100){const r=hug.getBoundingClientRect();sparks(r.left+75,r.top+75,30);stop(true)}},80)}
+function stop(done){if(!t)return;clearInterval(t);t=0;hug.classList.remove("beat");$("hugtext").textContent=done?"Mmm, got you. Forehead kiss included. 😘":"Already? Hold a little longer.";setTimeout(()=>{if(!t){p=0;paint()}},done?1800:0)}
+hug.onpointerdown=start;["pointerup","pointerleave","pointercancel"].forEach(n=>hug.addEventListener(n,()=>stop()));
+hug.onkeydown=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();start()}};hug.onkeyup=()=>stop();hug.oncontextmenu=e=>e.preventDefault();
+const letters={"You can’t sleep":"Put the phone down after this one. Whatever it is can wait for morning. Goodnight, you.","You doubt yourself":"You’re being far harsher on yourself than I would ever let anyone else be. Ease up.","You feel far away":"Look around: same sky, same side. I’m a message away.","You need a laugh":"Official ruling: you are dramatic, adorable, and still owe me that terrible selfie."};
+Object.keys(letters).forEach(k=>{const b=document.createElement("button");b.textContent="✉️ "+k;b.onclick=()=>fresh("lettertext",letters[k]);$("letters").appendChild(b)});
+function fresh(id,v){const e=$(id);e.textContent=v;e.style.animation="none";e.offsetWidth;e.style.animation=""}
+const jar=["I’m proud of you, including on days you got nothing done.","You’re one of my favourite people to talk to about nothing.","You don’t have to earn being cared about.","I’d pick your side even before hearing the story.","Somewhere today, I thought of you. This page is proof.","Your feelings are safe with me, at whatever speed you share them."];let j=0;
+$("jar").onclick=()=>{fresh("jartext",jar[j++%jar.length]);$("jar").textContent="One more"};
+let b,inh;function step(){inh=!inh;$("breath").style.transform="scale("+(inh?1.6:1)+")";$("go").textContent=inh?"Breathe in… (tap to stop)":"Breathe out… (tap to stop)"}
+$("go").onclick=()=>{if(b){clearInterval(b);b=0;inh=false;$("breath").style.transform="";$("go").textContent="Start"}else{step();b=setInterval(step,4000)}};
+</script>
+</body>
+</html>
